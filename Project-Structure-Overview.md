@@ -1,3 +1,4 @@
+![Static Badge](https://img.shields.io/badge/alfresco--ssh-%23B77350?style=for-the-badge)
 ![Project Structure Badge](https://img.shields.io/badge/Project_Structure-darkgreen?style=for-the-badge&logo=gitbook&logoColor=white&labelColor=black)
 
 This project is organized into multiple files, each responsible for a key aspect of the application's functionality, supporting a web-based SSH terminal with secure credential handling and real-time communication.

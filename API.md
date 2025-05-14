@@ -99,6 +99,8 @@ http://127.0.0.1:5000/?connection=<connection_uuid>
 ><iframe src="url" width="800" height="600"></iframe>
 >```
 
+#### Credential retrieval and connection diagram
+
 ```mermaid
 sequenceDiagram
     participant U as User

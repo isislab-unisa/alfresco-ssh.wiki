@@ -1,3 +1,4 @@
+![Static Badge](https://img.shields.io/badge/alfresco--ssh-%23B77350?style=for-the-badge)
 ![Deployment Badge](https://img.shields.io/badge/Deployment-yellow?style=for-the-badge&logo=docker&logoColor=white&labelColor=black)
 
 ## Overview

@@ -71,7 +71,7 @@ sequenceDiagram
     U->>S: HTTP POST /create-session (credentials)
     S->>S: Generate UUID
     S->>S: Save credentials with key UUID
-    S-->>U: JSON {UUID, URL}
+    S-->>U: JSON {UUID}
 ```
 
 ### 3. Make the request to obtain the terminal

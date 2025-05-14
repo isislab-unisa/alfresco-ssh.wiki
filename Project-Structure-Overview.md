@@ -15,9 +15,63 @@ This project is organized into multiple files, each responsible for a key aspect
 - **`utils.py`**: Utility functions for JSON responses, SSH connection, and key handling.
   - `unused_utils.py`: Deprecated/unused utility code.
 
+### Template files
+- **`index.html`**: The HTML template file with the client terminal using xterm.js and Socket.IO.
+
 ### Model classes
 - **`models/credentials.py`**: Defines the `Credentials` and `CredentialStore` classes.
 - **`models/ssh_session.py`**: Defines the `SSHSession` and `SSHSessionStore` classes.
 
-### Template files
-- **`index.html`**: The HTML template file with the client terminal using xterm.js and Socket.IO.
+#### Credentials
+```mermaid
+classDiagram
+class Credentials {
+    +uuid: str
+    +hostname: str
+    +port: str
+    +username: str
+    +authentication_type: str
+    +ssh_key: str | None
+    +password: str | None
+    +decrypt_hostname(): str
+    +decrypt_port(): str
+    +decrypt_username(): str
+    +decrypt_ssh_key(): str | None
+    +decrypt_password(): str | None
+}
+
+class CredentialStore {
+    -store: dict
+    -lock: threading.Lock
+    +add_credentials(credentials: Credentials): Credentials
+    +get_credentials(credentials_uuid: str): Credentials | None
+    +remove_credentials(credentials_uuid: str): Credentials | None
+    +list_credentials(): list
+}
+
+
+CredentialStore "1" *-- "many" Credentials : manages
+```
+
+#### SSH Sessions
+```mermaid
+classDiagram
+class SSHSession {
+    -flask_request_sid: str
+    -client: SSHClient
+    -channel: Channel
+    +close(): void
+}
+
+class SSHSessionStore {
+    -store: dict
+    -lock: threading.Lock
+    +add_session(session: SSHSession): SSHSession
+    +get_session(flask_request_sid: str): SSHSession | None
+    +remove_session(flask_request_sid: str): SSHSession | None
+    +list_sessions(): list
+}
+
+SSHSessionStore "1" *-- "many" SSHSession : manages
+```
+

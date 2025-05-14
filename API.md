@@ -62,6 +62,18 @@ Example response:
 }
 ```
 
+#### Credential creation diagram
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as Server
+
+    U->>S: HTTP POST /create-session (credentials)
+    S->>S: Generate UUID
+    S->>S: Save credentials with key UUID
+    S-->>U: JSON {UUID, URL}
+```
+
 ### 3. Make the request to obtain the terminal
 First, create credentials as above and get the `connection_uuid`.
 
@@ -80,8 +92,56 @@ You can also use a URL to make the request in your browser.
 http://127.0.0.1:5000/?connection=<connection_uuid>
 ```
 
+
 >[!NOTE]
 >It even works in an `<iframe>` HTML tag.
 >```html
 ><iframe src="url" width="800" height="600"></iframe>
 >```
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as Server
+    participant R as Remote Terminal
+
+    U->>S: HTTP GET /<UUID> (SessionID)
+    S->>S: Render Template (HTML, UUID)
+    S-->>U: HTML (UUID)
+    U->>U: Execute HTML JavaScript
+    U->>S: JS: Send Message ("connect")
+    S-->>U: Connected with Web Socket
+    U->>S: JS: Send Message ("start-session", UUID)
+    S->>S: Get (credentials, UUID)
+    S->>R: Connect to Remote (credentials)
+    R-->>S: Paramiko Interactive Shell (ssh session)
+    S->>S: Delete (credentials, UUID)
+    S->>S: Save (ssh session, SessionID)
+    S->>S: Continuously read Remote Terminal output (SessionID)
+    S-->>U: Ready to receive inputs
+```
+
+Where `UUID` and `SessionID` are not the same:
+- `UUID` is the one generated from the `create-session` process.
+- `SessionID` is the ID of the connection with Flask, used during the SSH session store process.
+
+
+### 4. Input/Output
+
+Each time the user presses a key in the terminal, it is sent to the server and to the remote and executed there. The remote sends the output back to the server and to the user page.
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as Server
+    participant R as Remote Terminal
+
+    S->>S: Continuously read Remote Terminal output (SessionID)
+    U->>U: Type a key in the terminal
+    U->>S: JS: Send Message ("ssh-input", input)
+    S->>R: Send to Remote (input)
+    R->>R: Put in Terminal (input)
+    R-->>S: Send to Server (output)
+    S-->>U: Send Message ("ssh-output", output)
+    U->>U: JS: Replace current output (output)   
+```

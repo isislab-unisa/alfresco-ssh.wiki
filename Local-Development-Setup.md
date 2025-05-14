@@ -13,10 +13,10 @@ VM Lab development works with popular Python IDEs, like:
 
 
 ## Prerequisites
-Ensure you have the following installed on your machine:
-- [PostgreSQL](https://www.postgresql.org/)
-- [Python 3.12.9](https://www.python.org/downloads/release/python-3129/)
+Ensure you have [Python 3.12.9](https://www.python.org/downloads/release/python-3129/) installed on your machine.
 
+> [!TIP]
+> Should work with higher versions too.
 
 ## Steps
 

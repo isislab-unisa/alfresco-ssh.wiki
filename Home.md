@@ -8,7 +8,7 @@ This wiki serves as the central hub for all documentation related to the alfresc
 This wiki is organized into several sections, that can be seen in the sidebar on the right:
 
 1. **Introduction**  
-    Learn the basics of VM Lab, including its purpose and features.
+    See how to set up the project and how to contribute.
 
 2. **Development**  
     Explore the technical details of the project.

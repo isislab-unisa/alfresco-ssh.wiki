@@ -79,7 +79,7 @@ Use the `classDef` to define a class and input the optional styles:
 
 ```
 graph TD
-  MyNode[Configuration]:::myclass 
+  MyNode[My Node Label]:::myclass 
   classDef myclass fill:#1E90FF,stroke:#000,color:#1E90FF;
 ```
 

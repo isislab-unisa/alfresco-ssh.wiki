@@ -1,3 +1,4 @@
+![Static Badge](https://img.shields.io/badge/alfresco--ssh-%23B77350?style=for-the-badge)
 ![Project Structure Badge](https://img.shields.io/badge/Project_Structure-darkgreen?style=for-the-badge&logo=gitbook&logoColor=white&labelColor=black)
 
 ## Prerequisites

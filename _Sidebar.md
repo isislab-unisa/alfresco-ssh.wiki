@@ -10,10 +10,11 @@
 - [Future Development](Future-Development)
 - [Debugging](Debugging)
 - [Common Issues](Common-Issues)
+- [Bugs](Bugs)
 
 ### Project Structure
 - [Overview](Project-Structure-Overview)
-- [API](testss/API)
+- [API](API)
 
 ### Deployment
 - [Docker Setup](Docker-Setup)

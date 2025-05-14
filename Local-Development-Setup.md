@@ -29,7 +29,7 @@ Ensure you have [Python 3.12.9](https://www.python.org/downloads/release/python-
 2. Create the Python Virtual Environment:
 
     ```sh
-    python -m venv venv
+    python -m venv .venv
     ```
 
 3. Activate the Python Virtual Environment.  

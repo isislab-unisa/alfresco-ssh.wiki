@@ -37,11 +37,11 @@ Ensure you have [Python 3.12.9](https://www.python.org/downloads/release/python-
 
     **Linux/macOS**:
     ```sh
-    source venv/bin/activate
+    source .venv/bin/activate
     ```
     **Windows PowerShell**:
     ```powershell
-    venv\Scripts\Activate.ps1
+    .venv\Scripts\Activate.ps1
     ```
 
 4. Install the project dependencies from the `requirements.txt` file:

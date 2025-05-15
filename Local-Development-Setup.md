@@ -21,7 +21,7 @@ Ensure you have [Python 3.12.9](https://www.python.org/downloads/release/python-
 
 ## Steps
 
-1. Clone the [alfresco-ssh repository](https://github.com/isislab-unisa/vm-lab) to your machine.
+1. Clone the [alfresco-ssh repository](https://github.com/isislab-unisa/alfresco-ssh) to your machine.
 
     ```sh
     git clone https://github.com/isislab-unisa/alfresco-ssh.git

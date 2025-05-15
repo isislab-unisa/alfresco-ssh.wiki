@@ -36,7 +36,7 @@ files = {
 
 ### 2. Make the request to save the credentials in the server
 
-Send a request to the `POST /create-session` endpoint with the credentials prepared before.
+Send a request to the `POST /create-credentials` endpoint with the credentials prepared before.
 
 - If you have used a password, you must make an `application/json` request.
 - If you have used an SSH key, you must make an `multipart/form-data` request.
@@ -44,7 +44,7 @@ Send a request to the `POST /create-session` endpoint with the credentials prepa
 ```python
 import requests
 server_url = "http://127.0.0.1:5000"
-endpoint = "/create-session"
+endpoint = "/create-credentials"
 
 # Request with password
 response1 = requests.post(server_url+endpoint, data=data)
@@ -69,7 +69,7 @@ sequenceDiagram
     participant U as User
     participant S as Server
 
-    U->>S: HTTP POST /create-session (credentials)
+    U->>S: HTTP POST /create-credentials (credentials)
     S->>S: Generate UUID
     S->>S: Save credentials with key UUID
     S-->>U: JSON {UUID}
@@ -125,7 +125,7 @@ sequenceDiagram
 ```
 
 Where `UUID` and `SessionID` are not the same:
-- `UUID` is the one generated from the `create-session` process.
+- `UUID` is the one generated from the `create-credentials` process.
 - `SessionID` is the ID of the connection with Flask, used during the SSH session store process.
 
 
